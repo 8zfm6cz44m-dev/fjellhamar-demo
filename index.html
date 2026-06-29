@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Autentisk indisk mat i Fjellhamar. Bestill bord på nett eller bestill levering via Wolt.">
+<title>Fjellhamar Café & Restaurant — Indisk mat i Fjellhamar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --saffron:#E8891A;--saffron-d:#c97010;--saffron-light:#FDF3E7;
+  --cardamom:#2C1810;--cardamom-dark:#1A0D08;
+  --cream:#FAF7F2;--white:#fff;
+  --charcoal:#1A1A1A;--muted:#6B6560;--border:rgba(44,24,16,0.12);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--charcoal);line-height:1.6}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:100;background:var(--cardamom);display:flex;justify-content:space-between;align-items:center;padding:16px 40px;box-shadow:0 2px 20px rgba(0,0,0,0.3)}
+.logo{font-family:'Playfair Display',serif;font-size:18px;color:#fff;letter-spacing:.02em;text-decoration:none}
+.logo span{color:var(--saffron)}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{font-size:13px;color:rgba(255,255,255,.7);text-decoration:none;letter-spacing:.04em;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.btn-nav{background:var(--saffron);color:#fff!important;padding:9px 20px;border-radius:4px;font-weight:500!important;transition:background .2s!important}
+.btn-nav:hover{background:var(--saffron-d)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:#fff;transition:.3s}
+.mobile-menu{display:none;flex-direction:column;gap:0;background:var(--cardamom-dark)}
+.mobile-menu a{padding:14px 40px;font-size:14px;color:rgba(255,255,255,.8);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.05)}
+.mobile-menu a:hover{color:#fff;background:rgba(255,255,255,.05)}
+.mobile-menu.open{display:flex}
+
+/* ── HERO ── */
+.hero{background:var(--cardamom);padding:80px 40px 88px;min-height:88vh;display:flex;align-items:center}
+.hero-inner{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;width:100%}
+.hero-eyebrow{font-size:11px;font-weight:500;letter-spacing:.14em;color:var(--saffron);text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-family:'Playfair Display',serif;font-size:52px;line-height:1.08;color:#fff;margin-bottom:22px}
+.hero h1 em{font-style:italic;color:var(--saffron)}
+.hero-desc{font-size:15px;color:rgba(255,255,255,.6);line-height:1.8;margin-bottom:36px;font-weight:300;max-width:420px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:var(--saffron);color:#fff;padding:14px 26px;border-radius:4px;font-size:14px;font-weight:500;text-decoration:none;letter-spacing:.02em;transition:background .2s;border:none;cursor:pointer;font-family:'Inter',sans-serif}
+.btn-primary:hover{background:var(--saffron-d)}
+.btn-ghost{background:transparent;color:rgba(255,255,255,.85);padding:14px 26px;border-radius:4px;font-size:14px;border:1px solid rgba(255,255,255,.25);text-decoration:none;transition:border-color .2s,color .2s}
+.btn-ghost:hover{border-color:rgba(255,255,255,.6);color:#fff}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.spice-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:22px 18px;text-align:center;transition:background .2s}
+.spice-card:hover{background:rgba(255,255,255,.1)}
+.spice-card .emoji{font-size:34px;margin-bottom:10px;display:block}
+.spice-card h4{font-size:13px;color:#fff;font-weight:500;margin-bottom:4px}
+.spice-card p{font-size:12px;color:rgba(255,255,255,.45)}
+
+/* ── INFO STRIP ── */
+.strip{background:var(--saffron);padding:14px 40px}
+.strip-inner{max-width:1000px;margin:0 auto;display:flex;justify-content:center;gap:48px;flex-wrap:wrap}
+.strip-item{display:flex;align-items:center;gap:8px;color:#fff;font-size:13px;font-weight:500}
+
+/* ── SECTIONS ── */
+.section{padding:72px 40px}
+.section-inner{max-width:1000px;margin:0 auto}
+.section-eyebrow{font-size:11px;font-weight:500;letter-spacing:.14em;color:var(--saffron);text-transform:uppercase;margin-bottom:8px}
+.section-title{font-family:'Playfair Display',serif;font-size:34px;color:var(--cardamom);margin-bottom:40px}
+.section-dark{background:var(--cardamom)}
+.section-dark .section-title{color:#fff}
+
+/* ── MENY ── */
+.meny-tabs{display:flex;gap:0;margin-bottom:32px;border-bottom:1px solid var(--border)}
+.meny-tab{padding:11px 22px;font-size:13px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s;background:none;border-top:none;border-left:none;border-right:none;font-family:'Inter',sans-serif;letter-spacing:.02em}
+.meny-tab:hover{color:var(--cardamom)}
+.meny-tab.active{color:var(--saffron);border-bottom-color:var(--saffron);font-weight:500}
+.meny-panel{display:none}
+.meny-panel.active{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.dish{background:#fff;padding:20px 24px;transition:background .15s}
+.dish:hover{background:#fdfaf7}
+.dish-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;gap:12px}
+.dish-name{font-size:14px;font-weight:500;color:var(--cardamom)}
+.dish-price{font-size:14px;font-weight:500;color:var(--saffron);white-space:nowrap;flex-shrink:0}
+.dish-desc{font-size:12px;color:var(--muted);line-height:1.55}
+.dish-tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:99px;font-weight:500;margin-top:7px;letter-spacing:.02em}
+.tag-best{background:var(--saffron-light);color:var(--saffron)}
+.tag-veg{background:#EDF7ED;color:#2E7D32}
+.tag-chef{background:#F3EFF9;color:#5E35B1}
+.tag-spicy{background:#FEECEC;color:#C62828}
+
+/* ── OM OSS ── */
+.om-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.om-tekst p{font-size:15px;color:rgba(255,255,255,.65);line-height:1.8;font-weight:300;margin-bottom:16px}
+.om-tekst p:last-child{margin-bottom:0}
+.om-fakta{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.om-fact{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:20px}
+.om-fact-num{font-family:'Playfair Display',serif;font-size:32px;color:var(--saffron);margin-bottom:4px}
+.om-fact-label{font-size:12px;color:rgba(255,255,255,.5)}
+
+/* ── SELSKAPER ── */
+.selskap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.selskap-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:24px 20px;text-align:center}
+.selskap-card .icon{font-size:28px;margin-bottom:12px}
+.selskap-card h3{font-size:14px;font-weight:500;color:var(--cardamom);margin-bottom:6px}
+.selskap-card p{font-size:12px;color:var(--muted);line-height:1.6}
+
+/* ── BOOKING ── */
+.booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.booking-info h2{font-family:'Playfair Display',serif;font-size:34px;color:#fff;margin-bottom:14px}
+.booking-info>p{font-size:14px;color:rgba(255,255,255,.6);line-height:1.8;font-weight:300;margin-bottom:32px}
+.info-row{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px}
+.info-icon{width:34px;height:34px;background:rgba(255,255,255,.08);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.info-label{font-size:11px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.info-val{font-size:13px;color:#fff}
+.booking-form{background:#fff;border-radius:10px;padding:32px}
+.booking-form h3{font-size:16px;font-weight:500;color:var(--cardamom);margin-bottom:24px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:500}
+.form-group input,.form-group select,.form-group textarea{border:1px solid var(--border);border-radius:4px;padding:11px 13px;font-size:13px;font-family:'Inter',sans-serif;background:var(--cream);color:var(--charcoal);outline:none;transition:border-color .2s;width:100%}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--saffron)}
+.form-group textarea{resize:vertical;min-height:72px}
+.book-btn{width:100%;background:var(--saffron);color:#fff;border:none;border-radius:4px;padding:14px;font-size:14px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;margin-top:6px;transition:background .2s;letter-spacing:.02em}
+.book-btn:hover{background:var(--saffron-d)}
+
+/* ── SUCCESS TOAST ── */
+.toast{position:fixed;bottom:32px;right:32px;background:var(--cardamom);color:#fff;padding:14px 20px;border-radius:8px;font-size:13px;border-left:4px solid var(--saffron);transform:translateY(80px);opacity:0;transition:.3s;z-index:999;max-width:300px;line-height:1.5}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ── WOLT BANNER ── */
+.wolt-banner{background:var(--saffron-light);border:1px solid rgba(232,137,26,.3);border-radius:10px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:40px}
+.wolt-banner p{font-size:14px;color:var(--cardamom);line-height:1.6}
+.wolt-banner p strong{font-weight:500}
+.wolt-links{display:flex;gap:10px;flex-shrink:0}
+.wolt-btn{display:inline-block;background:var(--cardamom);color:#fff;padding:10px 18px;border-radius:4px;font-size:13px;font-weight:500;text-decoration:none;transition:background .2s}
+.wolt-btn:hover{background:#3d2518}
+.wolt-btn.food{background:var(--saffron);color:#fff}
+.wolt-btn.food:hover{background:var(--saffron-d)}
+
+/* ── FOOTER ── */
+footer{background:#110C08;padding:48px 40px 28px}
+.footer-inner{max-width:1000px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:40px}
+.footer-logo{font-family:'Playfair Display',serif;font-size:18px;color:#fff;margin-bottom:10px}
+.footer-logo span{color:var(--saffron)}
+.footer-tagline{font-size:13px;color:rgba(255,255,255,.35);line-height:1.75;margin-bottom:20px}
+.social-row{display:flex;gap:10px}
+.social-btn{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.6);padding:7px 14px;border-radius:4px;font-size:12px;text-decoration:none;transition:background .2s}
+.social-btn:hover{background:rgba(255,255,255,.12);color:#fff}
+.footer-col h4{font-size:11px;color:var(--saffron);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;font-weight:500}
+.footer-col a,.footer-col p{display:block;font-size:13px;color:rgba(255,255,255,.45);text-decoration:none;margin-bottom:8px;transition:color .2s}
+.footer-col a:hover{color:rgba(255,255,255,.8)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:22px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(255,255,255,.2)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  nav{padding:14px 20px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .hero{padding:56px 20px 64px;min-height:auto}
+  .hero-inner{grid-template-columns:1fr;gap:40px}
+  .hero h1{font-size:38px}
+  .hero-grid{grid-template-columns:1fr 1fr}
+  .strip{padding:12px 20px}
+  .strip-inner{gap:20px}
+  .section{padding:48px 20px}
+  .meny-panel.active{grid-template-columns:1fr}
+  .om-grid{grid-template-columns:1fr}
+  .selskap-grid{grid-template-columns:1fr}
+  .booking-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:8px;text-align:center}
+  .wolt-banner{flex-direction:column;align-items:flex-start}
+  .wolt-links{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Fjellhamar <span>Café & Restaurant</span></a>
+  <div class="nav-links">
+    <a href="#meny">Meny</a>
+    <a href="#om">Om oss</a>
+    <a href="#selskaper">Selskaper</a>
+    <a href="#levering">Levering</a>
+    <a href="#bestill" class="btn-nav">Bestill bord</a>
+  </div>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Meny">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#meny" onclick="toggleMenu()">Meny</a>
+  <a href="#om" onclick="toggleMenu()">Om oss</a>
+  <a href="#selskaper" onclick="toggleMenu()">Selskaper</a>
+  <a href="#levering" onclick="toggleMenu()">Levering</a>
+  <a href="#bestill" onclick="toggleMenu()" style="color:var(--saffron);font-weight:500">Bestill bord</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">Indisk restaurant — Fjellhamar</div>
+      <h1>Smakene fra <em>India</em> — rett utenfor Oslo</h1>
+      <p class="hero-desc">Autentisk indisk mat laget med kjærlighet og de rette krydderne. Fra klassisk butter chicken til tandoori-retter — velkommen til bordet.</p>
+      <div class="hero-btns">
+        <a href="#bestill" class="btn-primary">Bestill bord</a>
+        <a href="#meny" class="btn-ghost">Se menyen</a>
+      </div>
+    </div>
+    <div class="hero-grid">
+      <div class="spice-card"><span class="emoji">🍛</span><h4>Curry</h4><p>Hjemmelagde sauser</p></div>
+      <div class="spice-card"><span class="emoji">🫓</span><h4>Naan</h4><p>Nybakt i tandoor</p></div>
+      <div class="spice-card"><span class="emoji">🌶️</span><h4>Tandoori</h4><p>Tradisjonsrik grilling</p></div>
+      <div class="spice-card"><span class="emoji">🥭</span><h4>Dessert</h4><p>Mango lassi og kulfi</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <div class="strip-item">🕙 Man–Lør 10–22 · Søn 11–22</div>
+    <div class="strip-item">📍 Haneborgveien 91, Fjellhamar</div>
+    <div class="strip-item">📞 468 60 524</div>
+    <div class="strip-item">🛵 Levering via Wolt</div>
+  </div>
+</div>
+
+<!-- MENY -->
+<section class="section" id="meny">
+  <div class="section-inner">
+    <div class="section-eyebrow">Våre retter</div>
+    <div class="section-title">Menyen</div>
+    <div class="meny-tabs">
+      <button class="meny-tab active" onclick="setTab('varm',this)">Varmretter</button>
+      <button class="meny-tab" onclick="setTab('lunsj',this)">Lunsj</button>
+      <button class="meny-tab" onclick="setTab('forrett',this)">Forretter</button>
+      <button class="meny-tab" onclick="setTab('dessert',this)">Dessert & Drikke</button>
+    </div>
+
+    <div class="meny-panel active" id="tab-varm">
+      <div class="dish"><div class="dish-head"><span class="dish-name">Butter Chicken</span><span class="dish-price">229,-</span></div><div class="dish-desc">Saftig kylling i kremet tomatmasala, servert med basmatiris og naan.</div><span class="dish-tag tag-best">Bestselger</span></div>
+      <div class="dish"><div class="dish-head"><span class="dish-name">Lamb Rogan Josh</span><span class="dish-price">249,-</span></div><div class="dish-desc">Mørt lammekjøtt saktestekt i kashmirikrydder og aromatisk saus.</div><span class="dish-tag tag-spicy">Krydret</span></div>
+      <div class="dish"><div class="dish-head"><span class="dish-name">Palak Paneer</span><span class="dish-price">209,-</span></div><div class="dish-desc">Fersk cottage cheese i krydret spinatsaus. Mild og smørmyk.</div><span class="dish-tag tag-veg">Vegetar</span></div>
+      <div class="dish"><div class="dish-head"><span class="dish-name">Chicken Tikka Masala</span><span class="dish-price">229,-</span></div><div class="dish-desc">Tandoorigrillet kylling i fyldig masalasaus med fløte og krydder.</div><span class="dish-tag tag-best">Bestselger</span></div>
+      <div class="dish"><div class="dish-head"><span class="dish-name">Tandoori Mixed Grill</span><span class="dish-price">279,-</span></div><div class="dish-desc">Utvalg av kylling, lam og reker fra tandorovnen, med mint chutney.</div><span class="dish-tag tag-chef">Chef's pick</span></div>
+      <div class="dish"><div class="dish-head"><span class="dish-name">Dal Makhani</span><span class="dish-price">189,-</span></div><div class="dish-desc">Svartelinser saktestekt over natten i smør og krydder. Klassiker.</div><span class="dish-tag tag-veg">Vegetar</span></div>
+      <div class="dish"><div class="dish-head"><span class="dish-name">Garlic Naan (2 stk)</span><span class="dish-price">59,-</span></div><div class="dish-desc">Sprø og smørmyk naan med hvitløk og koriander, bakt i tandoor.</div><span class="dish-tag tag-veg">Vegetar</span></div>
+      <div class="dish"><div class="dish-head"><span class="dish-name">Prawn Masala</span><span class="dish-price">259,-</span></div><div class="dish-desc">Store reker i aromatisk masalasaus med tomat, løk og krydder.</div><span class="dish-tag tag-spicy">Krydret</span></div>
+    </div>
+
+    <div class="meny-panel" id="tab-lunsj">
+      <div class="dish"><div class="dish-head"><span class="dish-name">Dagens Curry</span><span class="dish-price">149,-</span></div><div class="dish-desc">Dagens curry med ris og naan. Velg mellom kylling, vegetar eller lam.</div><span class="dish-tag tag-best">Lunsjfavoritt</span></div>
+      <div class="dish"><div class="dish-head"><span class="dish-name">Chicken Wrap</span><span class="dish-price">129,-</span></div><div class="dish-desc">Tandoorikylling, salat, mynteyoghurt og tamarindchutney i flatbrød.</div></div>
+      <div class="dish"><div class="dish-head"><span class="dish-name">Samosa (2 stk)</span><span class="dish-price">79,-</span></div><div class="dish-desc">Sprøstekt samosa fylt med krydret poteter og erter, med chutney.</div><span class="dish-tag tag-veg">Vegetar</span></div>
+      <div class="dish"><div class="dish-head"><span class="dish-name">Mango Lassi + Samosa</span><span class="dish-price">99,-</span></div><div class="dish-desc">Perfekt lunsjkombo. Frisk mangodrink og to sprøstekte samosaer.</div><span class="dish-tag tag-veg">Vegetar</span></div>
+    </div>
+
+    <div class="meny-panel" id="tab-forrett">
+      <div class="dish"><div class="dish-head"><span class="dish-name">Samosa (2 stk)</span><span class="dish-price">79,-</span></div><div class="dish-desc">Sprøstekte samosaer fylt med krydret potet og erter. Servert med tamarindchutney.</div><span class="dish-tag tag-veg">Vegetar</span></div>
+      <div class="dish"><div class="dish-head"><span class="dish-name">Chicken Tikka (forrett)</span><span class="dish-price">129,-</span></div><div class="dish-desc">Grillet kylling marinert i yoghurt og krydder, servert med mint chutney.</div><span class="dish-tag tag-chef">Chef's pick</span></div>
+      <div class="dish"><div class="dish-head"><span class="dish-name">Onion Bhaji</span><span class="dish-price">89,-</span></div><div class="dish-desc">Løkfritter med krydret kikertemel, sprøstekte og servert med yoghurtsaus.</div><span class="dish-tag tag-veg">Vegetar</span></div>
+      <div class="dish"><div class="dish-head"><span class="dish-name">Seekh Kebab</span><span class="dish-price">139,-</span></div><div class="dish-desc">Kjøttspyd av krydret lammekjøttdeig, grillet i tandoor. Servert med raita.</div><span class="dish-tag tag-spicy">Krydret</span></div>
+    </div>
+
+    <div class="meny-panel" id="tab-dessert">
+      <div class="dish"><div class="dish-head"><span class="dish-name">Gulab Jamun</span><span class="dish-price">79,-</span></div><div class="dish-desc">Melkeboller i rosevannssirup, servert varme med vaniljeis.</div><span class="dish-tag tag-veg">Vegetar</span></div>
+      <div class="dish"><div class="dish-head"><span class="dish-name">Mango Kulfi</span><span class="dish-price">89,-</span></div><div class="dish-desc">Indisk is laget av kondensert melk og alphonsomango. Tett og kremet.</div><span class="dish-tag tag-veg">Vegetar</span></div>
+      <div class="dish"><div class="dish-head"><span class="dish-name">Kheer</span><span class="dish-price">69,-</span></div><div class="dish-desc">Tradisjonell rispudding med kardemomme, safran og pistasjenøtter.</div><span class="dish-tag tag-veg">Vegetar</span></div>
+      <div class="dish"><div class="dish-head"><span class="dish-name">Mango Lassi</span><span class="dish-price">59,-</span></div><div class="dish-desc">Kjølt yoghurtdrikk med søt mango og en touch kardemomme.</div><span class="dish-tag tag-veg">Vegetar</span></div>
+      <div class="dish"><div class="dish-head"><span class="dish-name">Masala Chai</span><span class="dish-price">49,-</span></div><div class="dish-desc">Tradisjonell indisk krydderte med kardemomme, ingefær og kanel.</div><span class="dish-tag tag-veg">Varm drikke</span></div>
+      <div class="dish"><div class="dish-head"><span class="dish-name">Indiansk Øl (330ml)</span><span class="dish-price">79,-</span></div><div class="dish-desc">Kingfisher eller Cobra — klassiske indiske øl, iskalde.</div></div>
+    </div>
+
+    <!-- WOLT / LEVERING -->
+    <div class="wolt-banner" id="levering">
+      <p><strong>Bestill levering</strong> — vi leverer via Wolt og Foodora til Fjellhamar og omkringliggende områder. Minimum bestilling 200,-.</p>
+      <div class="wolt-links">
+        <a href="https://wolt.com/nb/nor/lillestrom/restaurant/fjellhamar-caf-restaurant" target="_blank" class="wolt-btn">Bestill på Wolt</a>
+        <a href="#" class="wolt-btn food">Bestill på Foodora</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OM OSS -->
+<section class="section section-dark" id="om">
+  <div class="section-inner">
+    <div class="om-grid">
+      <div class="om-tekst">
+        <div class="section-eyebrow">Om oss</div>
+        <div class="section-title">Autentisk indisk mat i hjertet av Fjellhamar</div>
+        <p>Vi er en lokal, familiedrevet indisk restaurant som serverer autentisk mat laget fra bunnen — med krydder, teknikker og oppskrifter hentet rett fra det indiske kjøkkenet.</p>
+        <p>Enten du vil ha en rolig lunsjpause, en hyggelig middagskveld med familien, eller leie lokalet til et privat selskap — er du alltid hjertelig velkommen hos oss.</p>
+        <div style="margin-top:28px">
+          <a href="#bestill" class="btn-primary">Bestill bord</a>
+        </div>
+      </div>
+      <div class="om-fakta">
+        <div class="om-fact"><div class="om-fact-num">100%</div><div class="om-fact-label">Hjemmelaget mat</div></div>
+        <div class="om-fact"><div class="om-fact-num">30+</div><div class="om-fact-label">Retter på menyen</div></div>
+        <div class="om-fact"><div class="om-fact-num">7 dager</div><div class="om-fact-label">Åpent i uken</div></div>
+        <div class="om-fact"><div class="om-fact-num">Fjellhamar</div><div class="om-fact-label">Lokalt og hyggelig</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SELSKAPER -->
+<section class="section" id="selskaper">
+  <div class="section-inner">
+    <div class="section-eyebrow">Private arrangementer</div>
+    <div class="section-title">Leie lokalet til selskap?</div>
+    <div class="selskap-grid">
+      <div class="selskap-card"><div class="icon">🎂</div><h3>Bursdag og jubileum</h3><p>Vi hjelper deg å planlegge en uforglemmelig feiring med tilpasset meny og dekorasjon.</p></div>
+      <div class="selskap-card"><div class="icon">💼</div><h3>Firmafest og kurs</h3><p>Rolige og hyggelige omgivelser for bedriftsmiddager, kickoff og teambuilding.</p></div>
+      <div class="selskap-card"><div class="icon">👨‍👩‍👧</div><h3>Familieselskap</h3><p>Dåp, konfirmasjon eller familiegjenforening — vi tar oss av mat og lokale.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:32px">
+      <a href="tel:46860524" class="btn-primary">Ring oss for tilbud — 468 60 524</a>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="section section-dark" id="bestill">
+  <div class="section-inner">
+    <div class="booking-grid">
+      <div class="booking-info">
+        <div class="section-eyebrow">Reserver bord</div>
+        <h2>Bestill bord på nett</h2>
+        <p>Ingen ventetid i telefonen. Fyll inn skjemaet — vi bekrefter på SMS eller e-post.</p>
+        <div class="info-row"><div class="info-icon">📍</div><div><div class="info-label">Adresse</div><div class="info-val">Haneborgveien 91, 1463 Fjellhamar</div></div></div>
+        <div class="info-row"><div class="info-icon">🕙</div><div><div class="info-label">Åpningstider</div><div class="info-val">Mandag–Lørdag: 10:00–22:00<br>Søndag: 11:00–22:00</div></div></div>
+        <div class="info-row"><div class="info-icon">📞</div><div><div class="info-label">Telefon</div><div class="info-val"><a href="tel:46860524" style="color:#fff">468 60 524</a></div></div></div>
+        <div class="info-row"><div class="info-icon">✉️</div><div><div class="info-label">E-post</div><div class="info-val">post@fjcr.no</div></div></div>
+        <div style="margin-top:28px">
+          <a href="https://maps.google.com/?q=Haneborgveien+91+Fjellhamar" target="_blank" class="btn-ghost" style="display:inline-block">Finn oss på kart →</a>
+        </div>
+      </div>
+      <div>
+        <div class="booking-form">
+          <h3>Reserver bord</h3>
+          <div class="form-row">
+            <div class="form-group"><label>Dato</label><input type="date" id="dato" min=""></div>
+            <div class="form-group"><label>Tidspunkt</label>
+              <select id="tid">
+                <option value="">Velg tid</option>
+                <option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option>
+                <option>17:00</option><option>18:00</option><option>19:00</option><option>20:00</option><option>21:00</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Antall gjester</label>
+              <select id="gjester">
+                <option value="">Velg antall</option>
+                <option>1</option><option>2</option><option>3</option><option>4</option>
+                <option>5–6</option><option>7–8</option><option>9+</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Navn</label><input type="text" id="navn" placeholder="Ditt fulle navn"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Mobilnummer</label><input type="tel" id="tlf" placeholder="+47 xxx xx xxx"></div>
+            <div class="form-group"><label>E-post</label><input type="email" id="epost" placeholder="din@epost.no"></div>
+          </div>
+          <div class="form-group" style="margin-bottom:16px"><label>Kommentar (valgfritt)</label><textarea id="kommentar" placeholder="Allergier, jubileum, barneseter…"></textarea></div>
+          <button class="book-btn" onclick="sendBooking()">Bestill bord — vi bekrefter på SMS</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Fjellhamar <span>Café & Restaurant</span></div>
+        <div class="footer-tagline">Autentisk indisk mat i hjertet av Fjellhamar. Åpent 7 dager i uken — velkommen til bordet.</div>
+        <div class="social-row">
+          <a href="https://www.instagram.com/fjellhamarrestaurant/" target="_blank" class="social-btn">📸 Instagram</a>
+          <a href="https://www.facebook.com/p/Fjellhamar-caf%C3%A9-restaurant-61553852754811/" target="_blank" class="social-btn">👍 Facebook</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Meny</h4>
+        <a href="#meny" onclick="setTab('varm',document.querySelector('.meny-tab'))">Varmretter</a>
+        <a href="#meny" onclick="setTabByName('lunsj')">Lunsj</a>
+        <a href="#meny" onclick="setTabByName('forrett')">Forretter</a>
+        <a href="#meny" onclick="setTabByName('dessert')">Dessert & Drikke</a>
+        <a href="#levering">Levering</a>
+      </div>
+      <div class="footer-col">
+        <h4>Kontakt</h4>
+        <p>Haneborgveien 91</p>
+        <p>1463 Fjellhamar</p>
+        <a href="tel:46860524">468 60 524</a>
+        <a href="mailto:post@fjcr.no">post@fjcr.no</a>
+        <a href="https://maps.google.com/?q=Haneborgveien+91+Fjellhamar" target="_blank">Finn oss på kart →</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Fjellhamar Café & Restaurant</span>
+      <span>Haneborgveien 91, 1463 Fjellhamar · 468 60 524</span>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Takk! Vi har mottatt din bordreservasjon og bekrefter på SMS snart.</div>
+
+<script>
+// Set min date to today
+document.getElementById('dato').min = new Date().toISOString().split('T')[0];
+
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+function setTab(name, el){
+  document.querySelectorAll('.meny-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.meny-panel').forEach(p=>p.classList.remove('active'));
+  if(el) el.classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+}
+
+function setTabByName(name){
+  const tabs = document.querySelectorAll('.meny-tab');
+  const names = ['varm','lunsj','forrett','dessert'];
+  setTab(name, tabs[names.indexOf(name)]);
+}
+
+function sendBooking(){
+  const navn = document.getElementById('navn').value.trim();
+  const tlf  = document.getElementById('tlf').value.trim();
+  const dato = document.getElementById('dato').value;
+  const tid  = document.getElementById('tid').value;
+  const gjester = document.getElementById('gjester').value;
+
+  if(!navn||!tlf||!dato||!tid||!gjester){
+    alert('Vennligst fyll ut alle obligatoriske felt (dato, tidspunkt, antall gjester, navn og mobilnummer).');
+    return;
+  }
+  // Show toast
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'), 5000);
+
+  // Reset
+  ['navn','tlf','epost','kommentar'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('dato').value='';
+  document.getElementById('tid').value='';
+  document.getElementById('gjester').value='';
+}
+
+// Smooth close mobile menu on scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('mobileMenu').classList.remove('open');
+});
+</script>
+</body>
+</html>
